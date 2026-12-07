@@ -1312,7 +1312,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-varian
     listSearch: '',
     animate: true, collapsed: {},
     bridge: {
-      url: (/^https?:\/\/(127\.0\.0\.1|localhost):8765$/i.test(location.origin) ? location.origin : 'http://127.0.0.1:8765'),
+      url: (/^https?:\/\/(127\.0\.0\.1|localhost):8787$/i.test(location.origin) ? location.origin : 'http://127.0.0.1:8787'),
       status: 'checking',
       busy: false,
       mode: null,
@@ -2144,9 +2144,9 @@ Allowed actions (include only what is needed):
           S.bridge.busy = false;
           render();
           toast(L(
-            '未检测到本地同步桥 (127.0.0.1:8765)，请先启动 local_bridge.py 或在第 2 页粘贴邮件/导入 CSV',
-            'ローカル同期ブリッジ (127.0.0.1:8765) が未起動です。local_bridge.py を起動するかステップ2から取り込んでください',
-            'Local sync bridge (127.0.0.1:8765) offline. Start local_bridge.py or paste alerts on Step 2.'
+            '未检测到本地同步桥 (127.0.0.1:8787)，请先启动 local_bridge.py 或在第 2 页粘贴邮件/导入 CSV',
+            'ローカル同期ブリッジ (127.0.0.1:8787) が未起動です。local_bridge.py を起動するかステップ2から取り込んでください',
+            'Local sync bridge (127.0.0.1:8787) offline. Start local_bridge.py or paste alerts on Step 2.'
           ));
           return;
         }
