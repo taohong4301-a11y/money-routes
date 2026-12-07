@@ -572,6 +572,10 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-varian
       p2FilterCopy: '一键复制 Gmail 过滤词',
       p2CsvTitle: '账单 CSV 导入（PayPay / 楽天 / SMBC / MF ME）',
       p2CsvHint: '支持直接上传 PayPay、楽天カード、三井住友、Money Forward ME 导出的 CSV（自动识别 UTF-8 / Shift-JIS）。本地即可直接解析并自动过滤チャージ充值、ATM 取现和内部转账；导入前可逐笔改分类。',
+      p2EmailPasteTitle: '粘贴消费通知邮件一键解析（SMBC / 楽天 / PayPayカード）',
+      p2EmailPasteHint: '把收到的卡片消费邮件正文（可一次粘贴多封，例如三井住友デビット的 ◇利用日 / ◇利用先 / ◇利用金額，含 PASMO / Suica 充值通知）粘到下方，本地离线解析后在下方核对表确认入账。',
+      p2EmailPastePh: '◇利用日  ：2026/04/07 09:07:03\n◇利用先　：PASMO\n◇利用金額：1,000円',
+      p2EmailParseBtn: '解析邮件通知',
       p2CsvReview: (n, tot, skip, dup) => `识别出 ${n} 笔真实消费（共 ${tot}）${skip ? ` · 已自动跳过 ${skip} 笔充值/内部转账` : ''}${dup ? ` · 已跳过 ${dup} 笔重复记录` : ''}`,
       p2CsvAdd: n => `确认导入 ${n} 笔消费`,
       p2CsvCancel: '取消',
@@ -684,6 +688,10 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-varian
       p2FilterCopy: 'Copy Gmail filter query',
       p2CsvTitle: 'Import CSV statement (PayPay / Rakuten / SMBC / MF ME)',
       p2CsvHint: 'Upload a CSV exported from PayPay, Rakuten Card, SMBC, or Money Forward ME (UTF-8 or Shift-JIS). Works offline too—automatically skips top-ups (チャージ), ATM withdrawals, and transfers, with a review table before adding.',
+      p2EmailPasteTitle: 'Paste card alert emails (SMBC / Rakuten / PayPay Card)',
+      p2EmailPasteHint: 'Paste one or more usage-alert email bodies (e.g. SMBC Debit ◇利用日 / ◇利用先 / ◇利用金額, including PASMO / Suica charges). Parsed 100% locally in your browser into the review table below.',
+      p2EmailPastePh: '◇利用日  ：2026/04/07 09:07:03\n◇利用先　：PASMO\n◇利用金額：1,000円',
+      p2EmailParseBtn: 'Parse alert emails',
       p2CsvReview: (n, tot, skip, dup) => `Found ${n} purchase${n === 1 ? '' : 's'} (${tot})${skip ? ` · auto-skipped ${skip} top-up/transfer row(s)` : ''}${dup ? ` · skipped ${dup} duplicate(s)` : ''}`,
       p2CsvAdd: n => `Confirm & add ${n} purchases`,
       p2CsvCancel: 'Discard',
@@ -796,6 +804,10 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-varian
       p2FilterCopy: 'Gmail 検索クエリをコピー',
       p2CsvTitle: '明細 CSV インポート（PayPay / 楽天 / SMBC / MF ME）',
       p2CsvHint: 'PayPay・楽天カード・三井住友・マネーフォワード ME の CSV（UTF-8 / Shift-JIS 自動判定）に対応。オフラインでも解析でき、チャージ・ATM出金・振替を自動除外し、取り込み前に一覧でカテゴリ修正できます。',
+      p2EmailPasteTitle: '利用通知メールを貼り付けて一括解析（SMBC / 楽天 / PayPayカード）',
+      p2EmailPasteHint: '届いた利用お知らせメール本文（複数まとめて貼り付け可、三井住友デビットの ◇利用日 / ◇利用先 / ◇利用金額 や PASMO・Suica チャージ通知に対応）を貼り付けると、ブラウザ内で自動解析して下の確認表へ読み込みます。',
+      p2EmailPastePh: '◇利用日  ：2026/04/07 09:07:03\n◇利用先　：PASMO\n◇利用金額：1,000円',
+      p2EmailParseBtn: 'メールを解析する',
       p2CsvReview: (n, tot, skip, dup) => `支出 ${n} 件を検出（合計 ${tot}）${skip ? ` · チャージ/振替 ${skip} 件を自動除外` : ''}${dup ? ` · 重複 ${dup} 件をスキップ` : ''}`,
       p2CsvAdd: n => `${n} 件の支出を取り込む`,
       p2CsvCancel: 'キャンセル',
@@ -869,6 +881,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-varian
     { id: 'clothes', col: 3, zh: '服饰穿搭', ja: '衣服・ファッション', en: 'Clothes', icon: '👗', defaultBudget: 15000 },
     { id: 'makeup', col: 3, zh: '美妆护肤', ja: '美容・コスメ', en: 'Makeup & care', icon: '💄', defaultBudget: 10000 },
     { id: 'housing', col: 3, zh: '房租水电通信', ja: '家賃・光熱・通信', en: 'Housing & bills', icon: '🏠', defaultBudget: 95000 },
+    { id: 'transit', col: 3, zh: '交通出行', ja: '交通費', en: 'Transit', icon: '🚃', defaultBudget: 10000 },
     { id: 'fun', col: 3, zh: '娱乐社交订阅', ja: '娯楽・交際・サブスク', en: 'Fun & subs', icon: '🎬', defaultBudget: 15000 },
     { id: 'loan', col: 3, zh: '学贷 / 储蓄投资', ja: '奨学金・貯蓄投資', en: 'Loans & invest', icon: '🎓', defaultBudget: 0 },
   ];
@@ -999,30 +1012,30 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-varian
       rec: 'csv',
       sender: '',
       zh: {
-        summary: 'PayPay 余额没有个人 API 或消费邮件（实测调研结论），最稳妥的是每月 1 次导出 CSV。',
+        summary: 'PayPay 余额本身不发消费邮件；想收每笔邮件可切到「PayPayクレジット」，或保留残高每月 1 次导 CSV。',
         steps: [
-          '打开 PayPay アプリ → 点击「取引履歴（交易记录）」',
-          '点击右上角「ダウンロード（下载图标）」→ 选择本月起止日期导出 CSV',
-          '在下方「账单 CSV 导入」选择 PayPay 残高并上传，系统会自动跳过「チャージ（充值）」避免重复计费',
-          '平时花完也可以在驾驶舱 3 秒记一笔，月底导 CSV 时相同日期金额会自动去重',
+          '【想收邮件推荐做法】在 PayPay App 将付款方式从「残高」切到「PayPayクレジット（蓝色条码 / PayPayカード）」→ 每笔扫码都会触发 PayPayカード 的利用速報メール',
+          '【继续用现金充 PayPay 残高】打开 PayPay アプリ →「取引履歴」→ 点击右上角下载图标导出月度 CSV',
+          '上传到下方「账单 CSV 导入」，系统会自动跳过「チャージ（充值）」避免与现金重复计费',
+          'Android 用户也可用 MacroDroid 监听 PayPay 推送通知自动转发；iPhone 建议走上面两种方式最稳',
         ],
       },
       ja: {
-        summary: 'PayPay残高には個人向け API や利用通知メールがないため、月1回の CSV ダウンロードが最も確実です。',
+        summary: 'PayPay残高は決済メール非対応ですが、「PayPayクレジット」に切替えるとメール通知に対応、残高のままなら月1回 CSV が確実です。',
         steps: [
-          'PayPay アプリ →「取引履歴」を開く',
-          '右上の「ダウンロード」アイコンをタップし、対象期間を選んで CSV を保存する',
-          '下の「明細 CSV インポート」で PayPay残高 を選んでアップロード（チャージは自動で除外され二重計上しません）',
-          '普段3秒入力した分も、CSV 取り込み時に同じ日付・金額を自動で重複除外します',
+          '【メール通知したい場合】PayPay の支払い方法を「PayPayクレジット（青いバーコード / PayPayカード）」に切替えると、決済ごとに利用速報メールが届きます',
+          '【残高払いのまま使う場合】PayPay アプリ →「取引履歴」→ 右上ダウンロードアイコンから月次 CSV を保存',
+          '下の「明細 CSV インポート」へアップロード（チャージは自動で除外され二重計上しません）',
+          'Android は MacroDroid 等でプッシュ通知転送も可能ですが、iPhone は上記2つが最も確実です',
         ],
       },
       en: {
-        summary: 'PayPay balance has no personal API or per-purchase email. Monthly CSV export is the cleanest method.',
+        summary: 'PayPay Balance has no native purchase emails. Switch to PayPay Credit (PayPay Card) for real-time emails, or export monthly CSV.',
         steps: [
-          'Open the PayPay app → Transaction History (取引履歴)',
-          'Tap the download icon (top right) → choose start & end dates to export CSV',
-          'Upload it in “Import CSV statement” below — top-ups (チャージ) are automatically skipped so cash top-ups are never double-counted',
-          'Any items you entered via Quick Add are deduplicated automatically on import',
+          'For email alerts: switch PayPay payment method to “PayPay Credit (PayPay Card / blue barcode)” — every scan triggers PayPay Card usage alert emails',
+          'If staying on cash-funded PayPay Balance: open PayPay app → Transaction History (取引履歴) → tap top-right download icon for monthly CSV',
+          'Upload below in “Import CSV statement” — top-ups (チャージ) are automatically skipped so cash is never double-counted',
+          'Android users can also forward PayPay push notifications via MacroDroid; on iOS, PayPay Credit or monthly CSV is cleanest',
         ],
       },
     },
@@ -1108,27 +1121,33 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-varian
       },
     },
     ic_card: {
-      rec: 'manual',
-      sender: '',
+      rec: 'gmail',
+      sender: 'smbc-debit@smbc-card.com',
       zh: {
-        summary: '交通卡（Suica / PASMO）建议按月记录通勤或直接在驾驶舱快速记账。',
+        summary: 'Suica / PASMO 本身不发单次乘车邮件，但用「带邮件提醒的借记卡/信用卡充值」就能收到干净的充值通知邮件（例如 ◇利用先：PASMO / ◇利用金額：1,000円）！',
         steps: [
-          '充值（チャージ）属于内部转账；若交通支出固定，可在预算中设为交通类固定额度',
-          '使用 Mobile Suica 可在网页端导出利用履历，或绑定 Money Forward ME 导出 CSV 导入',
+          '在 Apple Pay / Mobile Suica / PASMO 中，绑定已开启邮件提醒的卡片（如三井住友デビット、PayPayカード、楽天カード）进行充值',
+          '每次充值 ¥1,000～¥5,000 时，发卡行会立刻发一封通知邮件（例如：◇利用日 / ◇利用先：PASMO / ◇利用金額：1,000円）',
+          '把该卡收到的充值邮件直接粘到下方「粘贴消费通知邮件」解析，会自动归类为「交通出行」，既不刷屏又零漏记',
+          '如果经常拿 Suica 刷便利店想拆细项，也可用 Money Forward ME 导出 CSV 或在驾驶舱 3 秒补记',
         ],
       },
       ja: {
-        summary: '交通系 IC（Suica / PASMO）は月間固定予算または3秒入力、マネーフォワード ME の CSV 連携が便利です。',
+        summary: 'Suica / PASMO 本体は乗車メール非対応ですが、「利用通知メール対応カードでチャージ」すれば「◇利用先：PASMO / 1,000円」のようにメールで自動把握できます！',
         steps: [
-          'チャージは資金移動扱い。定期代などは月間予算に固定額として計上すると管理が楽になります',
-          'モバイル Suica の履歴は Web またはマネーフォワード ME 経由の CSV でまとめて取り込めます',
+          'Apple Pay やモバイル Suica / PASMO のチャージ元に、利用通知メール対応のカード（三井住友デビット・PayPayカード・楽天カード等）を設定する',
+          'チャージするたびにカード会社から通知メール（例：◇利用日 / ◇利用先：PASMO / ◇利用金額：1,000円）が届きます',
+          '届いたメールを下の「利用通知メール貼り付け解析」に入れると自動で「交通費」に仕分けされます（毎回改札メールで埋もれる心配なし）',
+          'コンビニ決済など細かい内訳まで分けたい場合は、マネーフォワード ME の CSV または3秒入力を併用できます',
         ],
       },
       en: {
-        summary: 'Transit IC cards work best via monthly fixed budget, Quick Add, or Money Forward ME CSV.',
+        summary: 'Suica / PASMO don’t email per ride, but charging them via an alert-enabled card (e.g. SMBC Debit) sends a clean email like “◇利用先：PASMO / 1,000円”!',
         steps: [
-          'Top-ups move money; log actual spending or set a fixed monthly transit budget',
-          'Mobile Suica history can also be imported via Money Forward ME CSV',
+          'Charge Mobile Suica / PASMO using a card with instant email alerts (SMBC Debit, PayPay Card, or Rakuten Card)',
+          'Every top-up sends a clean card alert email (e.g. ◇利用日 / ◇利用先：PASMO / ◇利用金額：1,000円) without spamming your inbox on every ¥180 train ride',
+          'Paste those alert emails into “Paste card alert emails” below — PASMO / Suica charges auto-categorize into Transit',
+          'If you also buy snacks at konbini on Suica and want item-level splits, pair with Money Forward ME CSV or Quick Add',
         ],
       },
     },
@@ -1283,7 +1302,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-varian
     add: { c: null, m: null, d: TODAY }, incomeKind: 'bonus',
     routeBusy: null, routeUndo: null, routeMsg: '',
     chatBusy: null, chatDraft: '',
-    csv: null, copyText: null,
+    csv: null, copyText: null, emailPaste: '',
     openGuide: null,
     listSearch: '',
     animate: true, collapsed: {},
@@ -2048,7 +2067,7 @@ Allowed actions (include only what is needed):
       </div>`;
     }
 
-    // CSV Statement Importer (works offline + Claude enhanced)
+    // CSV & Email Alert Importer (works offline + Claude enhanced)
     const csvAccts = payMethods();
     if (csvAccts.length) {
       const C = S.csv || {};
@@ -2059,6 +2078,13 @@ Allowed actions (include only what is needed):
         <div class="edit-row" style="grid-template-columns:1fr 1fr">
           <select class="field" id="csv-acct" aria-label="Account">${csvAccts.map(n => `<option value="${esc(n.id)}" ${C.acct === n.id ? 'selected' : ''}>${esc(n.label)}</option>`).join('')}</select>
           <input class="field" type="file" id="csv-file" accept=".csv,text/csv,.txt" ${C.busy || !cats().length ? 'disabled' : ''} aria-label="CSV file">
+        </div>
+        <hr style="border:0;border-top:1px dashed var(--line);margin:4px 0">
+        <label class="lbl" for="email-paste">📩 ${esc(t.p2EmailPasteTitle)}</label>
+        <p class="hint" style="margin:0">${esc(t.p2EmailPasteHint)}</p>
+        <textarea class="field" id="email-paste" style="min-height:84px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px" placeholder="${esc(t.p2EmailPastePh)}">${esc(S.emailPaste || '')}</textarea>
+        <div class="btn-row">
+          <button type="button" class="btn small" id="email-parse" ${!cats().length ? 'disabled' : ''}>⚡ ${esc(t.p2EmailParseBtn)}</button>
         </div>
         ${!cats().length ? `<p class="hint">${L('请先在下方设置分类预算，导入时才能自动分类。', '先に下のカテゴリ予算を設定すると自動で仕分けできます。', 'Set categories below first.')}</p>` : ''}
         ${C.busy ? `<div class="btn-row"><span class="thinking">${L('正在解析 ', '解析中 ', 'Reading ')}${esc(C.name || 'CSV')}…</span><span class="spacer"></span><button class="btn small" type="button" id="csv-stop">${L('停止', '停止', 'Stop')}</button></div>` : ''}
@@ -2225,6 +2251,7 @@ Allowed actions (include only what is needed):
     const s = String(merchant || '').toLowerCase();
     const list = cats();
     const find = re => (list.find(c => re.test(c.id + ' ' + c.name)) || {}).id;
+    if (/pasmo|suica|モバイルsuica|モバイルpasmo|jr東日本|東京メトロ|都営|私鉄|鉄道|バス|タクシー|uber.*trip|go\s*taxi|交通|定期券/.test(s)) return find(/transit|交通/) || find(/hous|房|bill/) || list[0]?.id;
     if (/ローソン|セブン|ファミマ|familymart|7-eleven|lawson|スーパー|ライフ|イオン|成城石井|まいばす|ドンキ|カフェ|スタバ|starbucks|マクド|松屋|すき家|吉野家|サイゼ|uber|出前|飲食|食堂|パン|bakery|coffee|mart|super|food|薬局|マツキヨ|ウエルシア|ドラッグ/.test(s)) return find(/food|餐|食/) || list[0]?.id;
     if (/ユニクロ|uniqlo|gu|zara|h&m|zozo|beams|united|nike|adidas|服|靴|ファッション|muji|無印/.test(s)) return find(/cloth|服/) || list[0]?.id;
     if (/コスメ|cosme|sephora|資生堂|shiseido|chanel|dior|mac|メイク|美容|ヘア|サロン|ネイル|カラコン|クイーンアイズ|エリクシール/.test(s)) return find(/makeup|美妆|美容/) || list[0]?.id;
@@ -2262,6 +2289,71 @@ Allowed actions (include only what is needed):
       items.push({ d, a: amt, n: merch.slice(0, 60) || kind.slice(0, 40), c: guessCatId(merch), keep: true });
     }
     return { items, skippedTransfers };
+  }
+
+  function parseAlertEmails(text) {
+    // Supports SMBC Debit (◇利用日/◇利用先/◇利用金額), Rakuten Card (■利用日/利用先/利用金額),
+    // PayPay Card (利用日時/利用店名/利用金額), and multi-email pasted blocks.
+    const lines = String(text || '').split(/\r?\n/);
+    const items = [];
+    let cur = { d: null, n: '', a: 0 };
+    const flush = () => {
+      if (cur.d && cur.a > 0) {
+        items.push({ d: cur.d, a: cur.a, n: cur.n.slice(0, 60) || 'Card purchase', c: guessCatId(cur.n), keep: true });
+      }
+      cur = { d: null, n: '', a: 0 };
+    };
+    const dateRe = /^(?:[◇■●・*\-]\s*)?(?:ご?利用日時?|取引日時?|お?利用年月日|Date)\s*[:：]\s*(.+)$/i;
+    const merchRe = /^(?:[◇■●・*\-]\s*)?(?:ご?利用先|ご?利用店名|ご?利用店舗|加盟店(?:名)?|取引先|店舗名|Merchant)\s*[:：]\s*(.+)$/i;
+    const amtRe = /^(?:[◇■●・*\-]\s*)?(?:ご?利用金額|お?支払金額|決済金額|取引金額|金額|Amount)\s*[:：]\s*(.+)$/i;
+    for (const raw of lines) {
+      const line = raw.replace(/[\u3000\t]+/g, ' ').trim();
+      if (!line) continue;
+      let m;
+      if ((m = line.match(dateRe))) {
+        const d = normDate(m[1]);
+        if (d) {
+          if (cur.d && cur.a > 0) flush();
+          cur.d = d;
+        }
+      } else if ((m = line.match(merchRe))) {
+        const name = m[1].trim();
+        if (name) {
+          if (cur.n && cur.d && cur.a > 0) flush();
+          cur.n = name;
+        }
+      } else if ((m = line.match(amtRe))) {
+        const amt = digits(m[1]);
+        if (amt > 0) {
+          if (cur.a > 0 && cur.d) flush();
+          cur.a = amt;
+          if (cur.d && cur.n) flush();
+        }
+      }
+    }
+    flush();
+    return items;
+  }
+
+  function runEmailParse() {
+    const raw = ($('#email-paste')?.value || '').trim();
+    S.emailPaste = raw;
+    if (!raw) {
+      toast(L('请先粘贴消费通知邮件内容', '利用通知メールの本文を貼り付けてください', 'Paste an alert email first'));
+      $('#email-paste')?.focus();
+      return;
+    }
+    const acct = $('#csv-acct')?.value || (payMethods()[0] || {}).id;
+    const rows = parseAlertEmails(raw);
+    if (!rows.length) {
+      toast(L('未识别到「利用日 / 利用先 / 利用金額」，请检查粘贴内容', '「利用日・利用先・利用金額」を検出できませんでした', 'Could not detect date / merchant / amount lines'));
+      return;
+    }
+    const seen = new Set(S.month.items.map(i => `${i.d}|${i.a}|${i.m}`));
+    const fresh = rows.filter(r => !(r.d.startsWith(S.mkey) && seen.has(`${r.d}|${r.a}|${acct}`)));
+    S.csv = { preview: fresh, dupes: rows.length - fresh.length, skippedTransfers: 0, acct, name: 'Email alerts', src: 'email' };
+    S.emailPaste = '';
+    renderPlan();
   }
 
   async function importCsv(file) {
@@ -2314,7 +2406,7 @@ Data:\n${lines.join('\n')}`;
     const picked = C.preview.filter(r => r.keep !== false);
     if (!picked.length) return;
     const byMonth = {};
-    for (const r of picked) (byMonth[r.d.slice(0, 7)] = byMonth[r.d.slice(0, 7)] || []).push({ id: uid(), d: r.d, a: r.a, c: r.c, m: C.acct, n: r.n, src: 'csv' });
+    for (const r of picked) (byMonth[r.d.slice(0, 7)] = byMonth[r.d.slice(0, 7)] || []).push({ id: uid(), d: r.d, a: r.a, c: r.c, m: C.acct, n: r.n, src: C.src || 'csv' });
     for (const [mk, items] of Object.entries(byMonth)) {
       if (mk === S.mkey) {
         S.month.items = [...S.month.items, ...items].sort((a, b) => a.d.localeCompare(b.d));
@@ -2639,7 +2731,7 @@ Data:\n${lines.join('\n')}`;
         return `<li>
           <div class="grow" style="cursor:pointer" data-edit-item="${esc(it.id)}">
             <b>${esc(it.n || catName(it.c))}</b>
-            <small>${esc(it.d.slice(5).replace('-', '/'))} · ${esc(catName(it.c))} · ${esc(methodName(it.m))}${it.src === 'csv' ? ' · CSV' : ''}</small>
+            <small>${esc(it.d.slice(5).replace('-', '/'))} · ${esc(catName(it.c))} · ${esc(methodName(it.m))}${it.src === 'csv' ? ' · CSV' : (it.src === 'email' ? ' · Email' : '')}</small>
           </div>
           <span class="amt" style="cursor:pointer" data-edit-item="${esc(it.id)}">${yen(it.a)}</span>
           <button class="x" type="button" data-del="${esc(it.id)}" aria-label="Delete">×</button>
@@ -2830,6 +2922,7 @@ Data:\n${lines.join('\n')}`;
     if (el.id === 'csv-stop') { S.csv && S.csv.busy && S.csv.busy.abort(); return; }
     if (el.id === 'csv-add') { commitCsv(); return; }
     if (el.id === 'csv-cancel') { S.csv = null; renderPlan(); return; }
+    if (el.id === 'email-parse') { runEmailParse(); return; }
     if (d.ik) { S.incomeKind = d.ik; el.parentElement.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b === el))); return; }
     if (d.incDel) { S.month.incomes = (S.month.incomes || []).filter(i => i.id !== d.incDel); saveMonth(); render(); return; }
     if (el.id === 'inc-salary') {
@@ -2953,6 +3046,7 @@ Data:\n${lines.join('\n')}`;
   document.addEventListener('input', e => {
     const t = e.target, d = t.dataset;
     if (t.id === 'chat-in') { S.chatDraft = t.value; return; }
+    if (t.id === 'email-paste') { S.emailPaste = t.value; return; }
     if (t.id === 'list-search') { S.listSearch = t.value; renderTrack(); $('#list-search')?.focus(); return; }
     if (d.i !== undefined && S.editBudget) { S.editBudget[+d.i][d.f] = t.value; return; }
     if (t.id === 'be-sg' && S.editBudget) { S.editBudget.sg = t.value; return; }
